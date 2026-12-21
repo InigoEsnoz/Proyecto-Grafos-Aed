@@ -1,0 +1,98 @@
+GUÍA DE ENLACES DE WIKIPEDIA — PROYECTO AED
+========================================================================
+
+1. FORMATO DEL CSV
+Archivo: dataset_wikipedia/enlaces.csv
+Cabecera: origen,destino
+Cada fila identifica un hipervínculo dirigido entre dos artículos.
+Los identificadores corresponden a la columna id de articulos.csv, no a page_id.
+Un enlace en un sentido no implica que exista el enlace inverso.
+
+2. IDENTIFICADORES DE ARTÍCULOS COMPROBADOS EN articulos.csv
+     505 | España
+     908 | Matemáticas
+     614 | Física
+     117 | Algoritmo
+    3614 | Teoría de grafos
+  361013 | Informática
+  110231 | Cartagena (España)
+
+He podido comprobar estos identificadores, pero no los hipervínculos reales
+porque no se han adjuntado los CSV de enlaces y categorías.
+
+3. CONSULTAS RÁPIDAS EN POWERSHELL (TERMINAL DE VS CODE)
+Sitúate en la carpeta que contiene dataset_wikipedia.
+
+Ver los primeros 20 enlaces salientes de España:
+Select-String -Path .\dataset_wikipedia\enlaces.csv -Pattern '^505,' | Select-Object -First 20 -ExpandProperty Line
+
+Ver los primeros 20 enlaces entrantes hacia España:
+Select-String -Path .\dataset_wikipedia\enlaces.csv -Pattern ',505$' | Select-Object -First 20 -ExpandProperty Line
+
+Comprobar si existe el hipervínculo directo de España a Matemáticas:
+Select-String -Path .\dataset_wikipedia\enlaces.csv -Pattern '^505,908$' | Select-Object -First 1 -ExpandProperty Line
+
+Si no devuelve una línea, el enlace directo no figura en el CSV.
+Un camino indirecto puede existir: compruébalo con la opción 1 del C++.
+
+Buscar el título correspondiente a un identificador de ejemplo:
+Import-Csv -Encoding UTF8 .\dataset_wikipedia\articulos.csv | Where-Object { $_.id -eq '505' } | Select-Object -First 1 id,titulo
+
+4. GENERAR UNA GUÍA REAL DE TITULOS Y ENLACES A PARTIR DE TUS CSV
+Copia el siguiente bloque completo (incluidas las líneas @' y '@) en la
+terminal de PowerShell. Lee los CSV sin modificarlos y genera
+Enlaces_verificados.txt con hasta 30 enlaces de cada sentido por artículo.
+Puedes añadir más identificadores a la variable seleccion.
+
+@'
+import csv
+from pathlib import Path
+p = Path("dataset_wikipedia")
+seleccion = [505, 908, 614, 117, 3614, 361013, 110231]
+salientes = {i: [] for i in seleccion}
+entrantes = {i: [] for i in seleccion}
+n_sal = dict.fromkeys(seleccion, 0)
+n_ent = dict.fromkeys(seleccion, 0)
+with (p / "enlaces.csv").open(encoding="utf-8-sig", newline="") as f:
+    for r in csv.DictReader(f):
+        a, b = int(r["origen"]), int(r["destino"])
+        if a in salientes:
+            n_sal[a] += 1
+            if len(salientes[a]) < 30:
+                salientes[a].append(b)
+        if b in entrantes:
+            n_ent[b] += 1
+            if len(entrantes[b]) < 30:
+                entrantes[b].append(a)
+ids = set(seleccion)
+for grupo in (salientes, entrantes):
+    for lista in grupo.values():
+        ids.update(lista)
+titulos = {}
+with (p / "articulos.csv").open(encoding="utf-8-sig", newline="") as f:
+    for r in csv.DictReader(f):
+        i = int(r["id"])
+        if i in ids:
+            titulos[i] = r["titulo"]
+def nombre(i):
+    return titulos.get(i, str(i))
+with open("Enlaces_verificados.txt", "w", encoding="utf-8") as f:
+    for i in seleccion:
+        f.write(f"\n{nombre(i)} (ID {i})\n")
+        f.write(f"Salientes: {n_sal[i]}\n")
+        for j in salientes[i]:
+            f.write(f"  {nombre(i)} -> {nombre(j)} (ID {j})\n")
+        f.write(f"Entrantes: {n_ent[i]}\n")
+        for j in entrantes[i]:
+            f.write(f"  {nombre(j)} (ID {j}) -> {nombre(i)}\n")
+print("Enlaces_verificados.txt generado")
+'@ | python -X utf8 -
+
+5. EXPORTACIÓN COMPLETA A TXT (OPCIONAL)
+Si lo que necesitas es una copia completa del CSV con extensión TXT,
+manteniendo los identificadores y separadores:
+
+Copy-Item .\dataset_wikipedia\enlaces.csv .\enlaces.txt
+
+El archivo completo puede ocupar mucho espacio. No es necesario para el
+programa C++, que sigue usando enlaces.csv.

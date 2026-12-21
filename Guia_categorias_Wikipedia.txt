@@ -1,0 +1,82 @@
+GUÍA DE CATEGORÍAS DE WIKIPEDIA — PROYECTO AED
+========================================================================
+
+1. FORMATO DEL CSV
+Archivo: dataset_wikipedia/categorias.csv
+Cabecera: id_articulo,categoria
+Cada fila indica la pertenencia directa de un artículo a una categoría.
+Un artículo puede aparecer en varias categorías.
+El identificador corresponde a id de articulos.csv, no a page_id.
+
+Los nombres de categorías no son necesariamente iguales a los títulos de
+los artículos. En las opciones 2, 3 y 4 del programa C++ se exige el nombre
+exacto de la categoría, con mayúsculas, tildes y espacios.
+
+No se ha adjuntado categorias.csv, por lo que los nombres de categorías
+reales deben comprobarse en tu dataset local.
+
+2. BUSCAR CATEGORÍAS EN POWERSHELL
+Sitúate en la carpeta que contiene dataset_wikipedia.
+Términos de búsqueda sugeridos (no son categorías verificadas):
+Matemática, Informática, Física, Biología, Química, Historia, Tecnología,
+Agricultura, España, Cartagena, Fútbol, Astronomía e Ingeniería.
+
+Encontrar categorías cuyo nombre contiene "Matemática":
+Import-Csv -Encoding UTF8 .\dataset_wikipedia\categorias.csv | Where-Object { $_.categoria -like '*Matemática*' } | Select-Object -ExpandProperty categoria -Unique | Select-Object -First 30
+
+Comprobar si una categoría exacta existe:
+Import-Csv -Encoding UTF8 .\dataset_wikipedia\categorias.csv | Where-Object { $_.categoria -ceq 'Matemáticas' } | Select-Object -First 1
+
+Consultar las categorías de un artículo, por ejemplo España (ID 505):
+Import-Csv -Encoding UTF8 .\dataset_wikipedia\categorias.csv | Where-Object { $_.id_articulo -eq '505' } | Select-Object -ExpandProperty categoria
+
+3. GENERAR UNA GUÍA CON LAS CATEGORÍAS REALES DE TU DATASET
+Copia el bloque completo (incluidas las líneas @' y '@) en PowerShell.
+Generará Categorias_verificadas.txt con las 300 categorías más numerosas,
+más una selección temática por palabras clave, y el número de pertenencias.
+
+@'
+import csv
+import unicodedata
+from collections import Counter
+from pathlib import Path
+p = Path("dataset_wikipedia")
+c = Counter()
+with (p / "categorias.csv").open(encoding="utf-8-sig", newline="") as f:
+    for r in csv.DictReader(f):
+        c[r["categoria"]] += 1
+def normaliza(s):
+    return "".join(x for x in unicodedata.normalize("NFD", s.casefold()) if not unicodedata.combining(x))
+temas = ["matematica", "informatica", "fisica", "biologia", "quimica", "historia", "tecnologia", "agricultura", "espana", "cartagena", "futbol", "astronomia", "ingenieria"]
+orden = c.most_common()
+with open("Categorias_verificadas.txt", "w", encoding="utf-8") as f:
+    f.write(f"Total de categorias distintas: {len(c)}\n")
+    f.write("Nombre exacto | numero de pertenencias\n")
+    f.write("\n300 CATEGORIAS MAS NUMEROSAS\n")
+    for nombre, n in orden[:300]:
+        f.write(f"{nombre} | {n}\n")
+    for tema in temas:
+        f.write(f"\nBUSQUEDA: {tema}\n")
+        encontrados = [(nombre, n) for nombre, n in orden if tema in normaliza(nombre)]
+        for nombre, n in encontrados[:30]:
+            f.write(f"{nombre} | {n}\n")
+print("Categorias_verificadas.txt generado")
+'@ | python -X utf8 -
+
+4. CÓMO USAR LAS CATEGORÍAS EN EL PROGRAMA C++
+Opción 2: selecciona dos nombres exactos distintos, preferiblemente con
+varios artículos que no estén en ambas categorías. El programa compara
+las distancias entre sus artículos mediante BFS.
+
+Opción 3: selecciona entre 2 y 100 nombres exactos para calcular el número
+de enlaces dirigidos y la densidad normalizada de cada relación temática.
+
+Opción 4: utiliza la misma selección que en la opción 3 para calcular
+un árbol o bosque de expansión de intensidad máxima mediante Prim.
+
+5. EXPORTACIÓN COMPLETA A TXT (OPCIONAL)
+Si solo necesitas una copia completa del CSV con extensión TXT:
+
+Copy-Item .\dataset_wikipedia\categorias.csv .\categorias.txt
+
+El programa C++ sigue utilizando categorias.csv. No sustituyas el CSV.

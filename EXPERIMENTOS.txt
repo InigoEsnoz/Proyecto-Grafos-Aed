@@ -1,0 +1,65 @@
+AUTOMATIZACION DE LOS EXPERIMENTOS DE WIKIPEDIA
+=============================================================
+C++11, compatible con el proyecto anterior. El programa reutiliza los
+cuatro modulos originales, sin regenerar ni alterar el dataset.
+
+COMPILAR EN POWERSHELL (desde la carpeta del proyecto)
+g++ -std=c++11 -O2 Experimentos.cpp Grafo.cpp NumeroMinimoClics.cpp ProximidadTematica.cpp RelacionesTematicas.cpp ConexionesPrincipales.cpp -o experimentos.exe
+
+También puedes ejecutar .\compilar_experimentos.bat
+No compiles main.cpp y Experimentos.cpp juntos: ambos contienen main().
+
+EJECUTAR
+.\experimentos.exe
+.\experimentos.exe ".\dataset_wikipedia" rapido 42
+.\experimentos.exe ".\dataset_wikipedia" completo 42
+
+Usa la ruta real de tu dataset si no esta dentro de la carpeta.
+Argumentos: dataset, modo (rapido/completo), semilla, fichero opcional de categorias.
+
+MODOS
+Rapido: hasta 20 pares de articulos (5 origenes x 4 destinos),
+3 pares ordenados de categorias (3 origenes x 20 destinos por grupo),
+10 categorias para relaciones y Prim.
+Completo: hasta 100 pares de articulos (10 x 10),
+10 pares ordenados de categorias (10 x 100 destinos por grupo),
+50 categorias para relaciones y Prim.
+Se reducen muestras si el dataset no tiene suficientes articulos.
+Cada BFS completo por origen se reutiliza para varios destinos.
+El modo completo puede tardar mucho con el dataset de Wikipedia entero.
+
+SELECCION DE CATEGORIAS
+Por defecto, se eligen aleatoriamente, sin reemplazo, categorias
+existentes con al menos 100 articulos (fallback: 2 si no hay dos).
+Pueden incluir categorias de mantenimiento o muy especializadas.
+Para una investigacion tematica, es recomendable crear un archivo UTF-8
+categorias_experimentos.txt, con un nombre de categoria exacto por linea,
+sin cabecera ni comentarios, obtenido de categorias.csv.
+Se conserva el orden del archivo hasta el limite del modo.
+.\experimentos.exe ".\dataset_wikipedia" completo 42 categorias_experimentos.txt
+El programa valida que los nombres de las categorias existan.
+La proximidad compara conjuntos exclusivos respecto de cada par A/B,
+no necesariamente exclusivos respecto a todas las categorias del dataset.
+
+CSV GENERADOS (prefijo resultados_<modo>_<semilla>_)
+clics.csv: cada pareja, titulos, IDs, distancia (-1 si no hay camino).
+tiempos_bfs.csv: duracion en ms por BFS completo; no por pareja.
+histograma_clics.csv: distribucion de distancias, -1 = no alcanzables.
+proximidad.csv: medias condicionadas a parejas alcanzables, porcentajes,
+numeros de parejas, y tiempo total por comparacion de categorias.
+muestras_proximidad.csv: IDs de los origenes y destinos, para reproducir.
+categorias.csv: seleccion y numero de articulos.
+relaciones.csv: conteo y densidad de enlaces para cada par dirigido.
+prim.csv: padres del bosque por numero de categorias; padre vacio = raiz.
+prim_resumen.csv: tiempo de Prim, intensidad total, componentes y aristas.
+resumen.csv: configuracion, tiempos de carga y resumen de experimentos.
+
+Las matrices de Prim para 5, 10, 20, 50 categorias (si disponibles) son
+subconjuntos anidados de la matriz de relaciones calculada una sola vez.
+El tiempo de Prim no incluye la construccion/normalizacion de la matriz.
+La media -1 significa que no hubo parejas alcanzables; no es una distancia.
+Los tiempos dependen del hardware. La semilla y muestras permiten repetir
+el estudio en el mismo dataset y entorno de compilacion.
+Si repites modo y semilla, sobrescribes los CSV anteriores de ese prefijo.
+Abre los CSV desde Excel mediante Datos > Desde texto/CSV, seleccionando
+UTF-8, coma como delimitador y punto como separador decimal si es necesario.

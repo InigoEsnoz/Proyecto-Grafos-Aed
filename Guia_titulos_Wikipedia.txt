@@ -1,0 +1,486 @@
+GUÍA DE TÍTULOS DE WIKIPEDIA — PROYECTO DE GRAFOS AED
+========================================================================
+Fuente: articulos.csv proporcionado por el usuario (2.082.846 artículos).
+Todos los títulos incluidos en la selección han sido comprobados literalmente en el CSV.
+Los grupos temáticos son orientativos: no equivalen a las categorías oficiales del dataset.
+
+CÓMO USAR LA GUÍA
+1. Abre este fichero en Visual Studio Code o el Bloc de notas.
+2. Pulsa Ctrl+F para localizar palabras o títulos.
+3. Copia el título, sin el identificador de la izquierda ni el separador.
+4. En el programa C++, elige la opción 1 y pega los títulos exactos.
+   Respeta mayúsculas, tildes, paréntesis y espacios. No añadas comillas.
+5. Las opciones 2-4 requieren nombres de categorías de categorias.csv, no títulos.
+
+BÚSQUEDA EN TODOS LOS ARTÍCULOS (PowerShell de VS Code)
+Si no encuentras un título en esta selección, busca directamente en el CSV completo.
+Adapta la ruta si tienes los datos en otra carpeta.
+
+  $ruta = ".\dataset_wikipedia\articulos.csv"
+  Import-Csv -Encoding UTF8 $ruta | Where-Object { $_.titulo -like "*Cartagena*" } | Select-Object -First 30 id,titulo
+
+  Para comprobar un título exacto (distingue mayúsculas):
+  Import-Csv -Encoding UTF8 $ruta | Where-Object { $_.titulo -ceq "España" } | Select-Object -First 1 id,titulo
+
+  Para buscar una categoría (opciones 2-4):
+  Import-Csv -Encoding UTF8 ".\dataset_wikipedia\categorias.csv" | Where-Object { $_.categoria -like "*Matemática*" } | Select-Object -First 30 id_articulo,categoria
+
+  Si hay problemas de tildes en la terminal, ejecuta chcp 65001 antes del programa.
+  El CSV no necesita abrirse en Excel (supera el límite de filas).
+
+SELECCIÓN DE TÍTULOS COMPROBADOS (ID interno | título exacto)
+========================================================================
+
+1. MATEMÁTICAS Y TEORÍA DE GRAFOS
+------------------------------------------------------------------------
+     908 | Matemáticas
+    2740 | Álgebra
+     656 | Geometría
+   79718 | Aritmética
+    1377 | Trigonometría
+   85168 | Cálculo
+   27777 | Cálculo diferencial
+    2349 | Álgebra lineal
+    5177 | Teoría de números
+  182757 | Teoría de conjuntos
+  163391 | Lógica matemática
+    3614 | Teoría de grafos
+    4729 | Grafo
+   99414 | Árbol (teoría de grafos)
+  464924 | Camino (teoría de grafos)
+  121385 | Grafo completo
+  109750 | Grafo bipartito
+  280270 | Grafo dirigido
+ 1613378 | Conectividad (teoría de grafos)
+   26003 | Algoritmo de Dijkstra
+   55555 | Algoritmo de Floyd-Warshall
+   69933 | Algoritmo de Prim
+   73142 | Algoritmo de Kruskal
+   41828 | Búsqueda en anchura
+   40307 | Búsqueda en profundidad
+   33514 | PageRank
+   20419 | Paradoja
+    1696 | Número primo
+    2134 | Número e
+  239323 | Matriz (matemática)
+  112581 | Vector
+    9971 | Determinante
+   12259 | Derivada
+    2993 | Ecuación diferencial
+    2117 | Teorema de Pitágoras
+    3002 | Leonhard Euler
+    5186 | Carl Friedrich Gauss
+   17782 | Bernhard Riemann
+   12782 | Pitágoras
+     612 | Euclides
+
+2. INFORMÁTICA, PROGRAMACIÓN Y TECNOLOGÍA
+------------------------------------------------------------------------
+  361013 | Informática
+     302 | Ciencias de la computación
+     117 | Algoritmo
+    1168 | Programación
+  130820 | Lenguaje de programación
+   36309 | C (lenguaje de programación)
+     337 | C++
+    1195 | Python
+    2586 | Java (lenguaje de programación)
+     818 | JavaScript
+    1281 | Sistema operativo
+   85676 | Ubuntu
+     918 | Microsoft Windows
+ 1629113 | Windows 11
+    3934 | Computadora
+    3925 | Arquitectura de computadoras
+    1089 | Procesador
+  142746 | Microprocesador
+     210 | Base de datos
+    2198 | SQL
+   23562 | SQLite
+  703300 | Internet
+    2266 | World Wide Web
+     716 | HTML
+  536441 | Wikipedia
+     783 | Inteligencia artificial
+   46537 | Aprendizaje automático
+   48828 | Red neuronal artificial
+ 1057127 | Aprendizaje profundo
+   20797 | Computación cuántica
+    4240 | Estructura de datos
+   19926 | Pila (informática)
+   15665 | Cola (informática)
+   19992 | Tabla hash
+   14122 | Lista enlazada
+   18521 | Árbol binario
+   19929 | Árbol AVL
+ 1296301 | Alan Turing
+    5444 | John von Neumann
+    2937 | Ada Lovelace
+    2798 | Tim Berners-Lee
+    1621 | Criptografía
+    1259 | Robótica
+    1474 | Videojuego
+
+3. FÍSICA, QUÍMICA Y ASTRONOMÍA
+------------------------------------------------------------------------
+     614 | Física
+    1598 | Química
+     153 | Astronomía
+    1004 | Mecánica
+  115253 | Termodinámica
+     520 | Electromagnetismo
+   64247 | Mecánica cuántica
+    2172 | Relatividad general
+    1456 | Velocidad de la luz
+  264440 | Gravedad
+  447414 | Energía
+     529 | Electricidad
+  217995 | Magnetismo
+    1525 | Óptica
+  355879 | Acústica
+    1394 | Temperatura
+   61208 | Entropía
+   47352 | Átomo
+    2558 | Molécula
+  483318 | Elemento químico
+    1406 | Tabla periódica de los elementos
+     738 | Hidrógeno
+    1554 | Oxígeno
+     344 | Carbono
+  441947 | Agua
+   55591 | Reacción química
+    1588 | Química orgánica
+    1591 | Química inorgánica
+    2847 | Universo
+    1287 | Sistema solar
+    1291 | Sol
+    1375 | Tierra
+  858298 | Luna
+     922 | Marte (planeta)
+     801 | Júpiter (planeta)
+    1290 | Saturno (planeta)
+    4712 | Vía Láctea
+    3138 | Galaxia
+      11 | Agujero negro
+    2924 | Big Bang
+      26 | Albert Einstein
+    3069 | Isaac Newton
+    7786 | Marie Curie
+    2142 | Galileo Galilei
+    3136 | Nicolás Copérnico
+   11299 | Stephen Hawking
+
+4. BIOLOGÍA, MEDICINA Y MEDIO AMBIENTE
+------------------------------------------------------------------------
+  814926 | Biología
+    1495 | Zoología
+     188 | Botánica
+     534 | Ecología
+     684 | Genética
+    1560 | Evolución biológica
+    3081 | Selección natural
+     433 | Charles Darwin
+   15430 | Célula
+  702104 | Proteína
+    1553 | Enzima
+     244 | Bacteria
+  525703 | Virus
+     951 | Microbiología
+    3091 | Fotosíntesis
+  171502 | Ecosistema
+    7069 | Biodiversidad
+    7157 | Cadena trófica
+     941 | Medicina
+     142 | Anatomía
+     641 | Fisiología
+ 1624659 | Corazón
+     381 | Cerebro
+    1358 | Sistema nervioso
+    4583 | Sistema inmunitario
+   16164 | Vacuna
+    3305 | Epidemiología
+   16862 | Pandemia
+  206989 | Aves
+     749 | Homo sapiens
+   31021 | Cambio climático
+  481678 | Calentamiento global
+    2932 | Océano
+    8133 | Bosque
+   73266 | Selva
+    6802 | Energía renovable
+    3113 | Energía solar
+    1600 | Energía eólica
+
+5. GEOGRAFÍA, ESPAÑA Y REGIÓN DE MURCIA
+------------------------------------------------------------------------
+     505 | España
+     622 | Francia
+     147 | Alemania
+    1698 | Italia
+    2760 | Portugal
+    2507 | Reino Unido
+    2002 | Polonia
+     820 | Japón
+    3360 | India
+    4106 | Corea del Sur
+  434991 | Estados Unidos
+     418 | Canadá
+     945 | México
+       1 | Argentina
+     236 | Brasil
+     585 | Egipto
+  434981 | Australia
+     533 | Europa
+      15 | Asia
+    1507 | África
+      41 | América
+    1062 | Oceanía
+    2403 | Antártida
+     925 | Madrid
+     227 | Barcelona
+    2651 | Valencia
+    3511 | Sevilla
+    1959 | Bilbao
+    1499 | Zaragoza
+    2213 | Murcia
+    1939 | Región de Murcia
+  110231 | Cartagena (España)
+    3959 | Cartagena
+   12710 | Lorca
+   40801 | San Javier (España)
+   19262 | Mar Menor
+   25679 | Cabo de Palos
+    5584 | Mar Mediterráneo
+   96383 | Río Segura
+   43224 | Sierra Espuña
+   55113 | Universidad de Murcia
+  120203 | Universidad Politécnica de Cartagena
+    5657 | Tokio
+   13842 | Kioto
+    7915 | Osaka
+   19114 | Seúl
+   17113 | Cracovia
+    6198 | Berlín
+    2667 | Roma
+    3315 | París
+    4456 | Londres
+  193114 | Nueva York
+   14994 | Dublín
+     176 | Alicante
+
+6. HISTORIA, SOCIEDAD Y POLÍTICA
+------------------------------------------------------------------------
+     719 | Historia
+    1133 | Prehistoria
+     735 | Edad Antigua
+     607 | Edad Media
+    7350 | Edad Moderna
+   54828 | Edad Contemporánea
+   10296 | Antigua Grecia
+   28771 | Antigua Roma
+     788 | Imperio romano
+    3752 | Imperio bizantino
+   24827 | República romana
+   28488 | Imperio español
+    2960 | Reconquista
+    2783 | Renacimiento
+   10089 | Revolución francesa
+    7650 | Revolución Industrial
+  205256 | Primera Guerra Mundial
+    2392 | Segunda Guerra Mundial
+    6521 | Guerra Fría
+     715 | Guerra civil española
+    1446 | Unión Europea
+    2372 | Organización de las Naciones Unidas
+    2631 | Democracia
+   10295 | República
+   11374 | Monarquía
+   18450 | Parlamento
+     450 | Derecho
+  164253 | Filosofía
+    1533 | Ética
+    1284 | Sociología
+    1094 | Psicología
+  383667 | Economía
+    6294 | Mercado
+    4501 | Comercio internacional
+  339495 | Capitalismo
+   16552 | Socialismo
+    2869 | Alejandro Magno
+    2247 | Julio César
+   10363 | Napoleón Bonaparte
+   19540 | Carlos V
+   16575 | Felipe II de España
+  391583 | Isabel I de Castilla
+    2113 | Cristóbal Colón
+
+7. ARTE, LITERATURA, MÚSICA Y CINE
+------------------------------------------------------------------------
+     145 | Arte
+  183584 | Pintura
+  302304 | Escultura
+       8 | Arquitectura
+       4 | Artes visuales
+     844 | Literatura
+   25372 | Poesía
+    1027 | Novela
+    1399 | Teatro
+     912 | Música
+     256 | Cine
+   31500 | Fotografía
+    3073 | Leonardo da Vinci
+    3184 | Miguel Ángel
+    1106 | Pablo Picasso
+  426041 | Salvador Dalí
+    2677 | Diego Velázquez
+  269142 | Francisco de Goya
+     914 | Miguel de Cervantes
+     439 | Don Quijote de la Mancha
+    2346 | William Shakespeare
+  112410 | Homero
+    6449 | Ilíada
+   11159 | Odisea
+   26671 | Ludwig van Beethoven
+     917 | Wolfgang Amadeus Mozart
+     829 | Johann Sebastian Bach
+  186443 | Rock
+  703713 | Jazz
+    2664 | Flamenco
+   11525 | Ópera
+   22608 | Animación
+    8010 | Hollywood
+   24336 | Festival de Cannes
+    4504 | Premios Óscar
+
+8. DEPORTE, TRANSPORTE Y ENTRETENIMIENTO
+------------------------------------------------------------------------
+     438 | Deporte
+  160790 | Fútbol
+     217 | Baloncesto
+    2505 | Tenis
+    2499 | Ciclismo
+  871196 | Natación
+     136 | Atletismo
+    1932 | Juegos Olímpicos
+    3906 | Copa Mundial de Fútbol
+    4587 | Real Madrid Club de Fútbol
+    7591 | Fútbol Club Barcelona
+   19767 | Fórmula 1
+   25857 | MotoGP
+   18960 | Fernando Alonso
+   39572 | Rafael Nadal
+   55017 | Lionel Messi
+   61658 | Cristiano Ronaldo
+    7791 | Automóvil
+    6609 | Ferrocarril
+    2546 | Tren
+      97 | Avión
+  191599 | Aeropuerto
+   54310 | Transporte público
+  185119 | Transporte marítimo
+      33 | Ajedrez
+ 1000794 | World of Warcraft
+  624887 | Minecraft
+
+9. ALIMENTACIÓN, AGRICULTURA E INGENIERÍA
+------------------------------------------------------------------------
+      93 | Alimento
+    2234 | Gastronomía
+       5 | Agricultura
+   16183 | Ganadería
+     765 | Ingeniería
+    4313 | Ingeniería informática
+  191499 | Ingeniería eléctrica
+    5590 | Ingeniería mecánica
+  156243 | Ingeniería industrial
+   66519 | Tecnología de los alimentos
+  380511 | Seguridad alimentaria
+   10063 | Pasteurización
+  456783 | Esterilización
+   26655 | Refrigeración
+    7276 | Fermentación
+    1847 | Leche
+    5181 | Queso
+    7667 | Yogur
+  996363 | Pan
+   12521 | Aceite de oliva
+  272989 | Aceituna
+   94388 | Arroz
+   99978 | Tomate
+    3893 | Chocolate
+   83817 | Café
+   16587 | Té
+   28448 | Dieta mediterránea
+   13731 | Horticultura
+   33183 | Riego
+   21582 | Acueducto
+   59731 | Panel solar
+   24300 | Motor eléctrico
+
+TÍTULOS ALTERNATIVOS COMPROBADOS PARA BÚSQUEDAS FRECUENTES
+------------------------------------------------------------------------
+La palabra de la izquierda es lo que puedes estar buscando; usa el título de la derecha.
+ADN -> Ácido desoxirribonucleico (ID 4383)
+ARN -> Ácido ribonucleico (ID 1547)
+China -> República Popular China (ID 7729)
+Linux -> GNU/Linux (ID 3507)
+Linux -> Núcleo Linux (ID 8126)
+RAM -> Memoria de acceso aleatorio (ID 2332)
+Memoria caché -> Caché (informática) (ID 415325)
+Memoria caché -> Caché de CPU (ID 741708)
+HTTP -> Protocolo de transferencia de hipertexto (ID 1917)
+Complejidad computacional -> Teoría de la complejidad computacional (ID 16756)
+Notación O grande -> Notación de Landau (ID 88507)
+Mamíferos -> Mammalia (ID 11170)
+Peces -> Pez (ID 481591)
+Reptiles -> Reptilia (ID 12880)
+Maíz -> Zea mays (ID 5384)
+Patata -> Solanum tuberosum (ID 6504)
+Trigo -> Triticum (ID 16548)
+Cálculo integral -> Integración (ID 146536)
+Relatividad especial -> Teoría de la relatividad especial (ID 1238)
+Número pi -> Pi (ID 40882)
+Wikimedia Foundation -> Fundación Wikimedia (ID 3195)
+FC Cartagena -> Fútbol Club Cartagena (ID 49641)
+Energía fotovoltaica -> Energía solar fotovoltaica (ID 4301)
+Cocina española -> Gastronomía de España (ID 297883)
+Motociclismo -> Motociclismo deportivo (ID 5439)
+Árbol trie -> Trie (ID 217924)
+
+PAREJAS DE PRUEBA PARA LA OPCIÓN 1
+------------------------------------------------------------------------
+Origen: España
+Destino: Japón
+
+Origen: Matemáticas
+Destino: Física
+
+Origen: Informática
+Destino: Inteligencia artificial
+
+Origen: Fútbol
+Destino: Segunda Guerra Mundial
+
+Origen: Cartagena (España)
+Destino: Albert Einstein
+
+Origen: C++
+Destino: Teoría de grafos
+
+Origen: Algoritmo de Prim
+Destino: Búsqueda en anchura
+
+Origen: Universidad de Murcia
+Destino: Universidad Politécnica de Cartagena
+
+Origen: Agricultura
+Destino: Energía solar
+
+Origen: Albert Einstein
+Destino: Isaac Newton
+
+Origen: Mar Menor
+Destino: Océano
+
+La guía confirma que los títulos existen, no que exista un camino entre ellos.
+Selección: 385 títulos distintos de 2.082.846 artículos.
