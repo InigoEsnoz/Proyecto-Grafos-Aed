@@ -39,9 +39,105 @@ El proyecto ofrece dos programas: un menú interactivo para realizar consultas y
 
 ## Dataset
 
-El código utiliza un dataset de Wikipedia preparado previamente mediante un programa externo de generación de datos en Python. **El ZIP de los algoritmos no incluye el dataset ni dicho generador.**
+## Creación del dataset
 
-Para ejecutar el proyecto, crear la siguiente carpeta junto a los archivos C++:
+El archivo `wikipedia_dataset.py` permite generar automáticamente el conjunto de datos necesario para ejecutar los algoritmos del proyecto, utilizando los volcados SQL oficiales de Wikimedia.
+
+A diferencia de un rastreador web tradicional, el programa no necesita consultar individualmente cada página de Wikipedia, sino que procesa los archivos que contienen la información de sus artículos, hipervínculos y categorías.
+
+### Requisitos
+
+- Python 3.
+- Conexión a Internet para descargar los volcados oficiales.
+- Espacio de almacenamiento y memoria RAM suficientes para procesar el dataset.
+
+No es necesario instalar bibliotecas externas de Python, ya que el programa utiliza exclusivamente módulos de la biblioteca estándar.
+
+### Ejecución
+
+Para generar el dataset de Wikipedia en español, ejecutar el siguiente comando desde la terminal de Visual Studio Code:
+
+```powershell
+python wikipedia_dataset.py --idioma es --salida dataset_wikipedia
+```
+
+También es posible generar el dataset correspondiente a Wikipedia en otros idiomas. Por ejemplo, para Wikipedia en inglés:
+
+```powershell
+python wikipedia_dataset.py --idioma en --salida dataset_wikipedia_en
+```
+
+### Parámetros disponibles
+
+| Parámetro | Descripción | Valor por defecto |
+|-----------|-------------|-------------------|
+| `--idioma` | Idioma de Wikipedia que se desea procesar. | `es` |
+| `--fecha` | Fecha del volcado en formato `YYYYMMDD` o `latest`. | `latest` |
+| `--salida` | Directorio donde se almacenará el dataset. | `dataset_wikipedia` |
+| `--solo-local` | Procesa los volcados previamente descargados sin volver a descargarlos. | Desactivado |
+
+Para reproducir un experimento, se recomienda especificar la fecha de un volcado disponible en lugar de utilizar `latest`.
+
+Si los volcados ya se encuentran descargados en la carpeta correspondiente, se puede ejecutar:
+
+```powershell
+python wikipedia_dataset.py --idioma es --salida dataset_wikipedia --solo-local
+```
+
+### Fuente de los datos
+
+Los archivos se obtienen del repositorio oficial de volcados de Wikimedia:
+
+https://dumps.wikimedia.org/
+
+El programa utiliza las siguientes tablas:
+
+| Tabla | Información |
+|-------|-------------|
+| `page` | Artículos, identificadores, títulos y redirecciones. |
+| `redirect` | Destinos de las páginas de redirección. |
+| `linktarget` | Destinos de los hipervínculos y las categorías. |
+| `pagelinks` | Hipervínculos entre páginas. |
+| `categorylinks` | Pertenencia de los artículos a las categorías. |
+
+### Proceso de generación
+
+El programa divide la construcción del dataset en cinco etapas:
+
+1. **Artículos y redirecciones:** identifica los artículos del espacio de nombres principal de Wikipedia y les asigna identificadores consecutivos.
+2. **Destinos de enlaces:** identifica los destinos válidos de los hipervínculos y resuelve las redirecciones.
+3. **Hipervínculos:** construye las aristas dirigidas del grafo, eliminando los enlaces duplicados y los bucles mediante una base de datos temporal SQLite.
+4. **Categorías:** obtiene las relaciones de pertenencia directa entre artículos y categorías.
+5. **Estadísticas:** registra las características del dataset generado y los archivos utilizados como fuente.
+
+### Archivos generados
+
+Una vez finalizada la ejecución, se obtiene la siguiente estructura:
+
+```text
+dataset_wikipedia/
+├── articulos.csv
+├── enlaces.csv
+├── categorias.csv
+├── estadisticas.json
+└── volcados/
+    ├── eswiki-latest-page.sql.gz
+    ├── eswiki-latest-redirect.sql.gz
+    ├── eswiki-latest-linktarget.sql.gz
+    ├── eswiki-latest-pagelinks.sql.gz
+    └── eswiki-latest-categorylinks.sql.gz
+```
+
+| Archivo | Descripción |
+|---------|-------------|
+| `articulos.csv` | Identificadores internos, títulos e identificadores originales de Wikipedia. |
+| `enlaces.csv` | Hipervínculos dirigidos entre los artículos. |
+| `categorias.csv` | Relaciones de pertenencia entre artículos y categorías. |
+| `estadisticas.json` | Número de artículos, enlaces, pertenencias a categorías e información sobre los volcados utilizados. |
+| `volcados/` | Archivos SQL comprimidos descargados de Wikimedia. |
+
+Únicamente los tres archivos CSV son necesarios para ejecutar los algoritmos implementados en C++.
+
 
 ~~~text
 dataset_wikipedia/
